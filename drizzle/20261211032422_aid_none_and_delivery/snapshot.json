@@ -1,0 +1,208 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "710ae1d3-9b1a-4879-8039-c73885f6faf0",
+  "prevIds": [
+    "5163aaae-ddc4-4f02-8fbe-a12397105131"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "recibio_ayuda"
+      ],
+      "writes": [
+        "s|col|public.aid_records.recibio_ayuda",
+        "n|col|public.aid_records.recibio_ayuda",
+        "e|col|public.aid_records.recibio_ayuda"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "entrega_misma"
+      ],
+      "writes": [
+        "s|col|public.aid_records.entrega_misma",
+        "n|col|public.aid_records.entrega_misma",
+        "e|col|public.aid_records.entrega_misma"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "entrega_lat"
+      ],
+      "writes": [
+        "s|col|public.aid_records.entrega_lat",
+        "n|col|public.aid_records.entrega_lat",
+        "e|col|public.aid_records.entrega_lat"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "entrega_lng"
+      ],
+      "writes": [
+        "s|col|public.aid_records.entrega_lng",
+        "n|col|public.aid_records.entrega_lng",
+        "e|col|public.aid_records.entrega_lng"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "entrega_referencia"
+      ],
+      "writes": [
+        "s|col|public.aid_records.entrega_referencia",
+        "n|col|public.aid_records.entrega_referencia",
+        "e|col|public.aid_records.entrega_referencia"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "organizacion"
+      ],
+      "writes": [
+        "s|colprop|public.aid_records.organizacion.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public",
+        "n|col|public.aid_records.organizacion"
+      ],
+      "sqlHash": "3e94011d8bebedfa"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "recibio_ayuda",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "entrega_misma",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "entrega_lat",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "entrega_lng",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "entrega_referencia",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"aid_records\",\"organizacion\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d808a275-e5e2-4dfe-86b8-0688ee6bf2d3",
+  "prevIds": [
+    "710ae1d3-9b1a-4879-8039-c73885f6faf0"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "ubicacion_ajustada"
+      ],
+      "writes": [
+        "s|col|public.aid_records.ubicacion_ajustada",
+        "n|col|public.aid_records.ubicacion_ajustada",
+        "e|col|public.aid_records.ubicacion_ajustada"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "gps_lat_original"
+      ],
+      "writes": [
+        "s|col|public.aid_records.gps_lat_original",
+        "n|col|public.aid_records.gps_lat_original",
+        "e|col|public.aid_records.gps_lat_original"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "aid_records",
+        "gps_lng_original"
+      ],
+      "writes": [
+        "s|col|public.aid_records.gps_lng_original",
+        "n|col|public.aid_records.gps_lng_original",
+        "e|col|public.aid_records.gps_lng_original"
+      ],
+      "reads": [
+        "n|tbl|public.aid_records",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "ubicacion_ajustada",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "gps_lat_original",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "aid_records",
+        "name": "gps_lng_original",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

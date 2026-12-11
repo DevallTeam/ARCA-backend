@@ -1,0 +1,42 @@
+# Levanta todo con:  docker compose up --build
+# Las variables tienen valores por defecto para desarrollo; en despliegue defínelas en un .env (ver .env.example).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: helper
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-helper}
+      POSTGRES_DB: helper
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helper -d helper"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://helper:${POSTGRES_PASSWORD:-helper}@db:5432/helper
+      APP_API_KEY: ${APP_API_KEY:-dev-api-key-change-me-0123456789}
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me-0123456789-abcdef}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@admin.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-123Root}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
